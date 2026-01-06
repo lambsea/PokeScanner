@@ -1,0 +1,7 @@
+{
+  "name": "PokeScanner AI",
+  "description": "A smart Pokémon card collection manager that uses Gemini AI to identify cards in batches, track collection progress, and organize by series across multiple languages.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

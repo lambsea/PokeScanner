@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>宝可梦智能图鉴 AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pokeRed: '#DC0A2D',
+              pokeDark: '#2B292C',
+              pokeYellow: '#FFCB05',
+              pokeBlue: '#3B4CCA',
+              pokeGreen: '#4DAD5B',
+              screenBg: '#182026'
+            },
+            animation: {
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'scan-beam': 'scan 2s linear infinite',
+              'reveal': 'reveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+            },
+            keyframes: {
+              scan: {
+                '0%': { top: '0%', opacity: 0 },
+                '10%': { opacity: 1 },
+                '90%': { opacity: 1 },
+                '100%': { top: '100%', opacity: 0 },
+              },
+              reveal: {
+                '0%': { opacity: 0, transform: 'scale(0.8) translateY(20px)' },
+                '100%': { opacity: 1, transform: 'scale(1) translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1f1f1f;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #dc0a2d;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #ff1f4b;
+      }
+      
+      body {
+        background-color: #121212;
+        color: #e5e5e5;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+
+      /* 3D Card Styles */
+      .card-container-3d {
+        perspective: 1000px;
+      }
+      
+      .card-inner-3d {
+        transition: transform 0.1s ease-out;
+        transform-style: preserve-3d;
+      }
+      
+      .holo-overlay {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(
+          105deg,
+          transparent 20%,
+          rgba(255, 255, 255, 0.15) 25%,
+          transparent 30%
+        );
+        mix-blend-mode: overlay;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      
+      .card-inner-3d:hover .holo-overlay {
+        opacity: 1;
+      }
+
+      /* Grid Background for "Tech" feel */
+      .tech-grid {
+        background-size: 40px 40px;
+        background-image: 
+          linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
